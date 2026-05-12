@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 춘계 문화유적 답사 | 충청남도 예산·홍성·태안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --celadon: #6b9e8f;
+    --celadon-light: #a8c8bc;
+    --celadon-dim: #3d6b5e;
+    --sand: #f5ede0;
+    --warm-white: #faf8f4;
+    --rust: #c4714a;
+    --gold: #c9a227;
+    --text-main: #2c2c3e;
+    --text-muted: #6e6e82;
+    --border: #ddd8cc;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 24px rgba(26,26,46,0.10);
+    --shadow-sm: 0 2px 10px rgba(26,26,46,0.07);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--sand);
+    color: var(--text-main);
+    font-size: 15px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    padding: 48px 20px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(107,158,143,0.22) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(201,162,39,0.12) 0%, transparent 50%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(107,158,143,0.25);
+    border: 1px solid rgba(107,158,143,0.5);
+    color: var(--celadon-light);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    position: relative;
+    font-family: 'Noto Serif KR', serif;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(22px, 5vw, 30px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    position: relative;
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.06em;
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .hero-chip {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  /* ── OPENING ── */
+  .opening {
+    background: var(--celadon);
+    color: #fff;
+    padding: 20px 20px;
+    text-align: center;
+    font-size: 13.5px;
+    font-style: italic;
+    line-height: 1.8;
+    font-family: 'Noto Serif KR', serif;
+    letter-spacing: 0.02em;
+  }
+  .opening em { font-style: normal; font-weight: 600; }
+
+  /* ── SCHEDULE STRIP ── */
+  .schedule-strip {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 16px 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .schedule-strip::-webkit-scrollbar { display: none; }
+  .schedule-inner {
+    display: flex;
+    gap: 0;
+    min-width: max-content;
+  }
+  .sch-item {
+    text-align: center;
+    padding: 8px 14px 14px;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .sch-item.active {
+    border-bottom-color: var(--celadon);
+  }
+  .sch-item .sch-time { font-size: 10px; color: var(--text-muted); }
+  .sch-item .sch-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .sch-item.active .sch-name { color: var(--celadon-dim); font-weight: 700; }
+
+  /* ── DAY TABS ── */
+  .day-tabs {
+    display: flex;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .day-tab {
+    flex: 1;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-bottom: 3px solid transparent;
+    transition: all 0.25s;
+    font-family: 'Noto Serif KR', serif;
+  }
+  .day-tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--celadon);
+    font-weight: 700;
+  }
+  .day-tab .tab-date { font-size: 10px; display: block; margin-top: 1px; font-family: 'Noto Sans KR', sans-serif; }
+
+  /* ── CONTENT ── */
+  .content { max-width: 680px; margin: 0 auto; padding: 0 0 80px; }
+
+  .day-panel { display: none; }
+  .day-panel.active { display: block; }
+
+  /* ── REGION HEADER ── */
+  .region-header {
+    padding: 24px 20px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .region-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--celadon);
+    flex-shrink: 0;
+  }
+  .region-name {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--celadon-dim);
+    text-transform: uppercase;
+  }
+  .region-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ── SITE CARD ── */
+  .site-card {
+    background: var(--card-bg);
+    margin: 0 14px 14px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    border: 1px solid rgba(221,216,204,0.6);
+    transition: box-shadow 0.25s;
+  }
+  .site-card:hover { box-shadow: var(--shadow); }
+
+  .site-header {
+    padding: 18px 20px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .site-num {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .site-num.celadon { background: var(--celadon); }
+  .site-num.rust { background: var(--rust); }
+  .site-num.gold { background: var(--gold); }
+
+  .site-title-wrap { flex: 1; }
+  .site-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .site-subtitle {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+  }
+  .site-chevron {
+    font-size: 18px;
+    color: var(--border);
+    transition: transform 0.3s;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .site-card.open .site-chevron { transform: rotate(180deg); color: var(--celadon); }
+
+  .site-info-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 0 20px 16px;
+  }
+  .info-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--sand);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .info-chip .ic { font-size: 12px; }
+  .info-chip.free { color: var(--celadon-dim); border-color: var(--celadon-light); background: rgba(168,200,188,0.12); }
+
+  /* ── ACCORDION BODY ── */
+  .site-body {
+    display: none;
+    border-top: 1px solid var(--border);
+  }
+  .site-card.open .site-body { display: block; }
+
+  /* ── SECTION ── */
+  .s-section {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .s-section:last-child { border-bottom: none; }
+
+  .s-section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--celadon-dim);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .s-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .s-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-main);
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(107,158,143,0.08), rgba(107,158,143,0.04));
+    border-left: 3px solid var(--celadon);
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 12px 0;
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+  .highlight-box.rust-box { border-color: var(--rust); background: rgba(196,113,74,0.06); }
+  .highlight-box.gold-box { border-color: var(--gold); background: rgba(201,162,39,0.06); }
+
+  .fact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .fact-item {
+    background: var(--sand);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .fact-label { font-size: 10px; color: var(--text-muted); margin-bottom: 2px; }
+  .fact-value { font-size: 13px; font-weight: 600; color: var(--ink); }
+
+  .ship-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 10px;
+  }
+  .ship-table th {
+    background: var(--ink);
+    color: #fff;
+    padding: 7px 8px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ship-table td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .ship-table tr:last-child td { border-bottom: none; }
+  .ship-table tr:nth-child(even) td { background: var(--sand); }
+
+  /* ── KEYWORD TAGS ── */
+  .keyword-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .keyword {
+    background: var(--ink);
+    color: #fff;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: 'Noto Serif KR', serif;
+  }
+  .keyword.green { background: var(--celadon); }
+  .keyword.rust { background: var(--rust); }
+
+  /* ── TIMELINE ── */
+  .timeline { padding: 0 20px; }
+  .tl-item {
+    display: flex;
+    gap: 12px;
+    padding-bottom: 16px;
+    position: relative;
+  }
+  .tl-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 28px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .tl-dot {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--sand);
+    border: 2px solid var(--celadon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 700;
+    color: var(--celadon-dim);
+  }
+  .tl-content { padding-top: 6px; }
+  .tl-era { font-size: 10px; color: var(--text-muted); margin-bottom: 2px; }
+  .tl-desc { font-size: 13.5px; color: var(--text-main); line-height: 1.65; }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-note {
+    text-align: center;
+    padding: 20px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── DECORATIVE DIVIDER ── */
+  .wave-divider {
+    text-align: center;
+    color: var(--border);
+    font-size: 18px;
+    letter-spacing: 6px;
+    padding: 4px 0;
+  }
+
+  @media (max-width: 400px) {
+    .hero h1 { font-size: 20px; }
+    .fact-grid { grid-template-columns: 1fr; }
+    .ship-table th, .ship-table td { padding: 6px 6px; font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">2026 春季 文化遺蹟 踏査</div>
+  <h1>충청남도 예산·홍성·태안<br>문화유산 답사 가이드</h1>
+  <p class="hero-sub">고려대학교 문화유산융합학부</p>
+  <div class="hero-meta">
+    <span class="hero-chip">📅 2026년 5월 14–15일</span>
+    <span class="hero-chip">🗺 내포 일대</span>
+    <span class="hero-chip">6개 답사지</span>
+  </div>
+</div>
+
+<!-- OPENING QUOTE -->
+<div class="opening">
+  "서해는 한반도의 서쪽 끝이 아니라 <em>통로</em>였습니다.<br>
+  그 통로 위에서 사람들은 낯선 것을 받아들이고<br>자신의 언어로 번역했습니다."
+  <div style="font-size:11.5px; margin-top:8px; opacity:0.7; font-style:normal;">— 답사준비위원장 기경민</div>
+</div>
+
+<!-- DAY TABS -->
+<div class="day-tabs" id="dayTabs">
+  <div class="day-tab active" onclick="switchDay(1)">
+    🏛 1일차
+    <span class="tab-date">5월 14일 (목) · 예산 · 홍성</span>
+  </div>
+  <div class="day-tab" onclick="switchDay(2)">
+    ⚓ 2일차
+    <span class="tab-date">5월 15일 (금) · 태안</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ DAY 1 ═══════════════════════════════ -->
+<div class="content">
+<div class="day-panel active" id="day1">
+
+  <!-- REGION: 예산 -->
+  <div class="region-header">
+    <div class="region-dot"></div>
+    <div class="region-name">예산 지역</div>
+    <div class="region-line"></div>
+  </div>
+
+  <!-- ① 김정희 고택 -->
+  <div class="site-card" id="card1">
+    <div class="site-header" onclick="toggleCard('card1')">
+      <div class="site-num">①</div>
+      <div class="site-title-wrap">
+        <div class="site-title">김정희선생유적</div>
+        <div class="site-subtitle">추사고택 · 추사기념관 · 화순옹주홍문</div>
+      </div>
+      <div class="site-chevron">▾</div>
+    </div>
+    <div class="site-info-row">
+      <div class="info-chip"><span class="ic">📍</span> 충남 예산군 신암면 추사고택로 261</div>
+      <div class="info-chip"><span class="ic">🕘</span> 09:00–18:00</div>
+      <div class="info-chip free"><span class="ic">✓</span> 무료 관람</div>
+      <div class="info-chip"><span class="ic">📞</span> 041-339-8248</div>
+    </div>
+    <div class="site-body">
+
+      <div class="s-section">
+        <div class="s-section-title">OVERVIEW</div>
+        <p class="s-text">
+          추사 <strong>김정희(金正喜, 1786–1856)</strong>가 유년기부터 과거 급제 전까지 생활했던 공간. 안채·사랑채·추사영실(사당)로 구성된 고택과 인접한 추사기념관, 월성위 김한신묘, 화순옹주홍문을 포함하는 일대 유적지입니다.
+        </p>
+        <div class="highlight-box">
+          추사고택은 영조의 사위 <strong>김한신</strong>이 하사받은 토지에 충청도 53개 군현이 각 한 칸씩 비용을 분담해 지은 53칸 건물이었으나, 화재 후 재건된 현 건물은 조선 중기 사대부 가옥 양식을 잘 보여줍니다.
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">추사 김정희는 누구?</div>
+        <p class="s-text">
+          조선 후기 최고의 <strong>서예가·고증학자·금석학자</strong>. 단순한 예술가가 아니라, 비석을 탁본하고 문헌과 교차 검증하는 방식으로 <strong>북한산 신라 진흥왕 순수비</strong>의 내용을 해독해낸 실증적 연구자였습니다.
+        </p>
+        <div class="highlight-box gold-box">
+          추사는 1809년 생부를 따라 청나라 연경(燕京)으로 유학, 고증학의 대가 <strong>옹방강</strong>·<strong>완원</strong>을 스승으로 만나며 금석학과 고증학에 본격 입문합니다. 이후 국제 학문 교류를 통해 조선의 서예와 학문을 한 단계 끌어올렸습니다.
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">추사체란?</div>
+        <p class="s-text">
+          기존의 날렵·정제된 서체와 달리, 과거 비석의 전서·예서를 바탕으로 <strong>거칠고 비정형적인 역동성</strong>을 담은 독창적 서체. '옛것에 들어가 새것을 창조한다'는 <strong>입고출신(入古出新)</strong>의 정신이 핵심입니다.
+        </p>
+        <div class="keyword-row">
+          <span class="keyword">입고출신 入古出新</span>
+          <span class="keyword">금석학 金石學</span>
+          <span class="keyword">고증학 考證學</span>
+          <span class="keyword green">추사체 秋史體</span>
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">답사 포인트</div>
+        <div class="fact-grid">
+          <div class="fact-item">
+            <div class="fact-label">건물 배치</div>
+            <div class="fact-value">ㅁ자형 안채 + ㄱ자형 사랑채</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">지붕 형식</div>
+            <div class="fact-value">팔작지붕 + 맞배지붕 혼용</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">해시계 받침</div>
+            <div class="fact-value">사랑채 앞 '석년(石年)' 새김</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">백송 천연기념물</div>
+            <div class="fact-value">추사가 연경서 가져온 씨앗</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">주요 유적 일람</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">宅</div>
+            <div class="tl-content">
+              <div class="tl-era">충남 유형문화재 제43호</div>
+              <div class="tl-desc"><strong>김정희선생고택</strong> — 안채·사랑채·추사영실 구성. 대청은 동향, 각방 창은 남향.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">墓</div>
+            <div class="tl-content">
+              <div class="tl-era">충남 문화유산 자료</div>
+              <div class="tl-desc"><strong>김정희묘</strong> — 추사와 첫째·둘째 부인의 합장묘. 비석은 1937년 세움.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">門</div>
+            <div class="tl-content">
+              <div class="tl-era">유형문화유산 / 정조 하사</div>
+              <div class="tl-desc"><strong>화순옹주홍문</strong> — 영조의 딸 화순옹주가 남편 김한신 사후 14일 식음 전폐 후 순절한 것을 기려 정조가 세운 열녀문.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ② 수덕사 -->
+  <div class="site-card" id="card2">
+    <div class="site-header" onclick="toggleCard('card2')">
+      <div class="site-num celadon">②</div>
+      <div class="site-title-wrap">
+        <div class="site-title">수덕사(修德寺)</div>
+        <div class="site-subtitle">덕숭총림 · 대웅전 국보 · 성보박물관</div>
+      </div>
+      <div class="site-chevron">▾</div>
+    </div>
+    <div class="site-info-row">
+      <div class="info-chip"><span class="ic">📍</span> 충남 예산군 덕산면 수덕사안길 79</div>
+      <div class="info-chip free"><span class="ic">✓</span> 무료 관람</div>
+      <div class="info-chip"><span class="ic">📞</span> 041-330-7700</div>
+      <div class="info-chip"><span class="ic">🌐</span> sudeoksa.com</div>
+    </div>
+    <div class="site-body">
+
+      <div class="s-section">
+        <div class="s-section-title">OVERVIEW</div>
+        <p class="s-text">
+          백제시대 창건 이후 오늘까지 법등을 이어온 대한불교조계종 제7교구 본사. 고려시대 이후 내포 지방 불교의 중심 도량이며, 1984년 <strong>덕숭총림</strong>으로 승격되어 한국 선불교의 수행 전통을 계승하고 있습니다.
+        </p>
+        <div class="highlight-box">
+          수덕사 <strong>대웅전(국보)</strong>은 1308년(충렬왕 34년) 건립이 확실하게 증명된 현존 가장 오래된 목조건축 중 하나. 고려시대 <strong>주심포(柱心包)</strong> 양식의 교과서적 대표작으로 한국 건축사의 핵심 사례입니다.
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">역사 흐름</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">百</div>
+            <div class="tl-content">
+              <div class="tl-era">백제시대 (6세기)</div>
+              <div class="tl-desc">위덕왕 또는 법왕 시기 창건. 혜현 법사의 법화경 강론 기록(601년)과 백제 연화문 수막새 출토가 창건 근거.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">高</div>
+            <div class="tl-content">
+              <div class="tl-era">고려 1308년</div>
+              <div class="tl-desc">대웅전(당시 비로전) 건립. 고구려 담징 필치의 벽화와 주심포 양식으로 충청 불교 건축의 정수 확립.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">朝</div>
+            <div class="tl-content">
+              <div class="tl-era">조선 1639년</div>
+              <div class="tl-desc">목조석가여래삼불좌상 조성. 1673년 노사나불괘불탱(높이 10m) 제작.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">近</div>
+            <div class="tl-content">
+              <div class="tl-era">근대 · 경허·만공</div>
+              <div class="tl-desc">경허 성우(1849–1912)가 끊어진 선불교 법통 재건. 제자 만공 월면이 약 40년 주석하며 덕숭총림의 가풍 확립, 일제 불교 통제에 저항.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">가람 배치 핵심</div>
+        <p class="s-text">
+          덕숭산 남쪽 기슭의 <strong>전저후고(前低後高)</strong> 계단식 배치. 일주문→금강문→사천왕문→황하정루→대웅전으로 이어지는 동선이 속세에서 성소로 점진적으로 진입하는 구조를 구현합니다.
+        </p>
+        <div class="fact-grid">
+          <div class="fact-item">
+            <div class="fact-label">입구</div>
+            <div class="fact-value">일주문 · 선미술관 · 수덕여관</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">수호 영역</div>
+            <div class="fact-value">금강문 · 사천왕문 · 만공기념관</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">핵심 전각</div>
+            <div class="fact-value">대웅전 · 명부전 · 관음전</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">성보박물관</div>
+            <div class="fact-value">근역성보관 (황하정루 좌측)</div>
+          </div>
+        </div>
+        <div class="highlight-box" style="margin-top:12px;">
+          <strong>수덕여관</strong>에는 한국 최초의 여성 서양화가 <strong>나혜석</strong>과 훗날 홍성 출신의 화가 <strong>이응노</strong>가 머문 역사가 있습니다 — 오늘 두 번째로 방문할 이응노의 집과의 연결고리!
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">대웅전 건축 핵심어</div>
+        <div class="keyword-row">
+          <span class="keyword">주심포 柱心包</span>
+          <span class="keyword green">1308년 건립 확증</span>
+          <span class="keyword">고려 목조건축</span>
+          <span class="keyword">국보</span>
+        </div>
+        <p class="s-text" style="margin-top:10px; font-size:13px; color:var(--text-muted);">
+          주심포: 기둥 위에만 공포를 배치하고 기둥 사이에는 배치하지 않는 간결한 방식. 고려시대 건축의 특징적 양식.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- REGION: 홍성 -->
+  <div class="region-header">
+    <div class="region-dot" style="background:var(--rust)"></div>
+    <div class="region-name" style="color:var(--rust)">홍성 지역</div>
+    <div class="region-line"></div>
+  </div>
+
+  <!-- ③ 이응노의 집 -->
+  <div class="site-card" id="card3">
+    <div class="site-header" onclick="toggleCard('card3')">
+      <div class="site-num rust">③</div>
+      <div class="site-title-wrap">
+        <div class="site-title">이응노의 집</div>
+        <div class="site-subtitle">고암 이응노 생가 기념관</div>
+      </div>
+      <div class="site-chevron">▾</div>
+    </div>
+    <div class="site-info-row">
+      <div class="info-chip"><span class="ic">📍</span> 충남 홍성군 홍북읍 이응노로 61-7</div>
+      <div class="info-chip"><span class="ic">🕘</span> 09:00–18:00</div>
+      <div class="info-chip"><span class="ic">💰</span> 1,000원 (단체 700원)</div>
+      <div class="info-chip"><span class="ic">📞</span> 041-630-9232</div>
+    </div>
+    <div class="site-body">
+
+      <div class="s-section">
+        <div class="s-section-title">OVERVIEW</div>
+        <p class="s-text">
+          한국 근현대 미술사에서 <strong>문자추상(文字抽象)</strong>을 창시한 고암 이응노(李應魯, 1904–1989)의 생가 기념관. 2011년 개관한 제1종 미술관으로, 전시·연구·창작·교육 기능을 통합한 복합 문화 공간입니다.
+        </p>
+        <div class="highlight-box rust-box">
+          건축가 <strong>조성룡</strong>이 '풍경의 회복' 개념으로 설계. 황토 외관이 농촌 풍경에 자연스럽게 스며들고, 전시실 사이의 틈으로 자연광이 유입되어 빛과 공간이 작품처럼 경험됩니다. 2013년 한국건축문화대상 대상 수상.
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">이응노의 예술 세계</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">竹</div>
+            <div class="tl-content">
+              <div class="tl-era">1920년대 · 전통 문인화</div>
+              <div class="tl-desc">김규진 문하에서 사군자와 서예 수학. 스승이 '죽사(竹史)'라는 호를 줌. 1924년 조선미술전람회 입선.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">日</div>
+            <div class="tl-content">
+              <div class="tl-era">1930년대 · 일본 유학</div>
+              <div class="tl-desc">인상주의 색채·사실주의 풍경 기법 습득. 동양화의 현대화를 고민하기 시작.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">抽</div>
+            <div class="tl-content">
+              <div class="tl-era">1958년 · 도불(渡佛)</div>
+              <div class="tl-desc">파리로 이주, 앵포르멜·추상표현주의를 접하며 동양 서예의 필획과 서구 추상을 결합한 독자적 화면 언어 창안.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">文</div>
+            <div class="tl-content">
+              <div class="tl-era">1960–80년대 · 문자추상·군상</div>
+              <div class="tl-desc">문자의 획·구조를 해체해 조형 단위로 재구성하는 문자추상 확립. 후기엔 수많은 인물 군상으로 인간 공동체·평화를 표현.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">문자추상이란?</div>
+        <p class="s-text">
+          문자를 <em>읽히는 기호</em>가 아니라 <em>조형 단위</em>로 활용하는 방식. 글자의 획 → 선, 선 → 움직임, 문자의 구조 → 화면의 리듬과 공간을 조직하는 원리. 한자 상형문자·갑골문의 기원에서 출발해 문자와 이미지가 분리되기 이전의 시각 기호 체계를 현대적으로 변용한 것.
+        </p>
+        <div class="highlight-box rust-box">
+          이응노의 예술은 <strong>수덕사</strong>와도 연결됩니다 — 스승 나혜석과 함께 수덕여관에 머물며 초기 추상 실험을 이어갔고, 한지·먹이라는 전통 재료로 서구 앵포르멜을 한국적으로 재해석했습니다.
+        </div>
+        <div class="keyword-row">
+          <span class="keyword rust">문자추상</span>
+          <span class="keyword">앵포르멜</span>
+          <span class="keyword">군상 연작</span>
+          <span class="keyword green">동서양 융합</span>
+          <span class="keyword">1967년 동백림사건</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ④ 홍주읍성 -->
+  <div class="site-card" id="card4">
+    <div class="site-header" onclick="toggleCard('card4')">
+      <div class="site-num rust">④</div>
+      <div class="site-title-wrap">
+        <div class="site-title">홍주읍성(洪州邑城)</div>
+        <div class="site-subtitle">조선시대 읍성 · 홍주성역사관</div>
+      </div>
+      <div class="site-chevron">▾</div>
+    </div>
+    <div class="site-info-row">
+      <div class="info-chip"><span class="ic">📍</span> 충남 홍성군 홍성읍 오관리 일대</div>
+      <div class="info-chip"><span class="ic">🌐</span> hongseong.go.kr</div>
+    </div>
+    <div class="site-body">
+
+      <div class="s-section">
+        <div class="s-section-title">OVERVIEW</div>
+        <p class="s-text">
+          충청도 서해안 내포 지역의 중심 행정·군사 거점으로 기능했던 조선시대 석축 읍성. 홍주목(洪州牧)의 수령이 집무하던 관아 영역을 둘러싼 성벽으로, 수차례 개·보수를 거쳐 현재 일부 성벽과 동문(조양문)이 남아 있습니다.
+        </p>
+        <div class="highlight-box rust-box">
+          홍주읍성은 1906년 을사늑약에 반발한 <strong>홍주 의병</strong>의 근거지였습니다. 최익현 등 수천 명의 의병이 이곳에서 일본군에 맞섰고, 한국 근대 항일운동의 중요한 현장으로 평가됩니다.
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">읍성의 역사</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">麗</div>
+            <div class="tl-content">
+              <div class="tl-era">고려시대</div>
+              <div class="tl-desc">홍주 지역에 성곽 형태의 방어 시설이 형성되기 시작. 내포 지방의 행정 중심지로 성장.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">朝</div>
+            <div class="tl-content">
+              <div class="tl-era">조선 초·중기</div>
+              <div class="tl-desc">『세종실록지리지』에 기록. 석축 읍성으로 정비, 홍주목의 관아를 중심으로 한 행정·군사 공간으로 운영.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">義</div>
+            <div class="tl-content">
+              <div class="tl-era">1906년 · 홍주 의병</div>
+              <div class="tl-desc">을사늑약 이후 최익현 중심 의병 항전의 거점. 근대 항일운동의 상징적 장소.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">日</div>
+            <div class="tl-content">
+              <div class="tl-era">일제강점기</div>
+              <div class="tl-desc">읍성 내부 공간 구조가 식민지 행정 체계로 재편. 일부 성벽·건물 훼손.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">현장 체크포인트</div>
+        <div class="fact-grid">
+          <div class="fact-item">
+            <div class="fact-label">현존 성문</div>
+            <div class="fact-value">조양문(朝陽門) 동문</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">성벽 축성</div>
+            <div class="fact-value">석축 읍성 / 일부 잔존</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">기념시설</div>
+            <div class="fact-value">홍주성역사관</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">인접 지역</div>
+            <div class="fact-value">내포 신도시 인접</div>
+          </div>
+        </div>
+        <div class="keyword-row" style="margin-top:12px;">
+          <span class="keyword rust">항일운동</span>
+          <span class="keyword">읍성 建築</span>
+          <span class="keyword green">내포 지역 중심</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /day1 -->
+
+<!-- ═══════════════════════════════ DAY 2 ═══════════════════════════════ -->
+<div class="day-panel" id="day2">
+
+  <!-- REGION: 태안 -->
+  <div class="region-header">
+    <div class="region-dot" style="background:var(--gold)"></div>
+    <div class="region-name" style="color:#9a7a1a;">태안 지역</div>
+    <div class="region-line"></div>
+  </div>
+
+  <!-- ⑤ 태안 해양유물전시관 -->
+  <div class="site-card" id="card5">
+    <div class="site-header" onclick="toggleCard('card5')">
+      <div class="site-num gold">⑤</div>
+      <div class="site-title-wrap">
+        <div class="site-title">국립태안해양유물전시관</div>
+        <div class="site-subtitle">수중고고학 · 마도 난파선 · 고려 청자</div>
+      </div>
+      <div class="site-chevron">▾</div>
+    </div>
+    <div class="site-info-row">
+      <div class="info-chip"><span class="ic">📍</span> 충남 태안군 근흥면 신진대교길 94-33</div>
+      <div class="info-chip"><span class="ic">🕘</span> 09:00–18:00 (입장 마감 17:00)</div>
+      <div class="info-chip free"><span class="ic">✓</span> 무료 관람</div>
+      <div class="info-chip"><span class="ic">📞</span> 041-419-7000</div>
+    </div>
+    <div class="site-body">
+
+      <div class="s-section">
+        <div class="s-section-title">OVERVIEW</div>
+        <p class="s-text">
+          2007년 봄, 주꾸미 한 마리가 청자 대접에 빨판을 붙인 채 어부의 그물에 걸려 올라오면서 시작된 이야기. 900년간 바닷속에 잠들어 있던 고려 선박 <strong>'태안선'</strong>이 세상에 모습을 드러냈고, 이를 계기로 2018년 개관한 서해권 대표 수중고고학 박물관입니다.
+        </p>
+        <div class="highlight-box gold-box">
+          태안 앞바다는 예로부터 <strong>'난행량(難行梁)'</strong>으로 불린 험난한 뱃길. 빠른 조류·암초·해무가 수많은 조운선을 침몰시켰지만, 덕분에 개흙(갯벌 점토)이 산소를 차단해 수백 년이 지나도 목재·곡물·청자가 침몰 당시 모습으로 보존되었습니다.
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">태안 해역 발굴 난파선</div>
+        <table class="ship-table">
+          <tr>
+            <th>선명</th>
+            <th>발굴</th>
+            <th>시기</th>
+            <th>주요 유물</th>
+          </tr>
+          <tr>
+            <td><strong>태안선</strong></td>
+            <td>2007–08</td>
+            <td>12세기 전반<br><small>강진→개경</small></td>
+            <td>청자 23,771점, 목간 34점</td>
+          </tr>
+          <tr>
+            <td>마도 1호</td>
+            <td>2009</td>
+            <td>1208년<br><small>해남·나주→개경</small></td>
+            <td>청자 매병·죽찰·곡물</td>
+          </tr>
+          <tr>
+            <td>마도 2호</td>
+            <td>2010</td>
+            <td>1213년 이전<br><small>고창·정읍→개경</small></td>
+            <td>청자 매병·죽찰·곡물</td>
+          </tr>
+          <tr>
+            <td>마도 3호</td>
+            <td>2011</td>
+            <td>1265–68년<br><small>여수→강화도</small></td>
+            <td>청동 식기 60점</td>
+          </tr>
+          <tr>
+            <td>마도 4호</td>
+            <td>2015</td>
+            <td>1417–21년<br><small>나주→한양</small></td>
+            <td>'내섬'명 분청사기·목간</td>
+          </tr>
+        </table>
+        <p class="s-text" style="font-size:12.5px; margin-top:8px; color:var(--text-muted);">
+          * 마도 4호선은 현재까지 발견된 유일한 <strong>조선시대 조운선</strong>
+        </p>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">상설전시실 구성</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">1</div>
+            <div class="tl-content">
+              <div class="tl-era">제1전시실 (2층)</div>
+              <div class="tl-desc"><strong>《서해, 수중발굴》</strong> — 한국 수중고고학의 역사·발굴 현장 영상·발굴 장비 전시.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">2</div>
+            <div class="tl-content">
+              <div class="tl-era">제2전시실 (2층)</div>
+              <div class="tl-desc"><strong>《서해, 해양교류》</strong> — 보물 5점 포함 주요 수중유산. 목간·세곡·도자기 주제 전시. 통로 5개 대형 화면 파노라마 영상.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">3</div>
+            <div class="tl-content">
+              <div class="tl-era">제3전시실 (1층)</div>
+              <div class="tl-desc"><strong>《서해, 배》</strong> — 전시관의 랜드마크, <em>마도 1호선 실물 크기 재현선</em>. 한국 전통 평저선(平底船)의 구조 소개.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">4</div>
+            <div class="tl-content">
+              <div class="tl-era">제4전시실 (1층)</div>
+              <div class="tl-desc"><strong>《서해, 뱃사람》</strong> — 선상 생활 유물(솥·숟가락·솔방울·장기말)로 고려 뱃사람의 일상 복원. VR 수중발굴 체험.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">목간(木簡)이 왜 중요한가?</div>
+        <div class="highlight-box gold-box">
+          태안선 목간에 기록된 <em>'탐진현재경대정인수호부사기일과'</em><br>
+          → "탐진(강진)에서 개경에 있는 대정 인수 집에 도자기 한 꾸러미를 보낸다"<br><br>
+          목간 한 점이 <strong>청자 생산지(강진)</strong> + <strong>고려 본관 제도</strong> + <strong>물류 네트워크</strong>를 동시에 드러내는 핵심 자료입니다.
+        </div>
+        <div class="keyword-row">
+          <span class="keyword gold-bg" style="background:var(--gold);">수중고고학</span>
+          <span class="keyword">조운제도 漕運</span>
+          <span class="keyword green">서해 해양 교류망</span>
+          <span class="keyword">고려 청자</span>
+          <span class="keyword">평저선 平底船</span>
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">경민 언니의 포인트 🔍</div>
+        <div class="highlight-box">
+          이 전시관은 이번 답사의 이론적 핵심과 직결됩니다. 태안선·마도선의 발굴 유물은 한국(신라·고려)을 중국→일본으로 이어지는 <strong>해양 실크로드의 능동적 노드</strong>로 재위치시키는 물질적 증거입니다. 청자의 이동 경로, 목간이 기록한 물류 네트워크를 상상해보세요.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ⑥ 고남패총박물관 -->
+  <div class="site-card" id="card6">
+    <div class="site-header" onclick="toggleCard('card6')">
+      <div class="site-num gold">⑥</div>
+      <div class="site-title-wrap">
+        <div class="site-title">고남패총박물관</div>
+        <div class="site-subtitle">신석기·청동기 패총 유적 · 선사문화</div>
+      </div>
+      <div class="site-chevron">▾</div>
+    </div>
+    <div class="site-info-row">
+      <div class="info-chip"><span class="ic">📍</span> 충남 태안군 고남면 고남리 일대</div>
+      <div class="info-chip"><span class="ic">🕐</span> 2002년 개관</div>
+    </div>
+    <div class="site-body">
+
+      <div class="s-section">
+        <div class="s-section-title">OVERVIEW</div>
+        <p class="s-text">
+          태안 고남면 안면도 일대에서 발굴된 신석기시대~청동기시대 패총(貝塚) 유적 전문 박물관. 패총은 사람들이 먹고 버린 조개껍데기가 쌓인 층으로, 그 안에 토기·석기·어패류·인골 등이 함께 남아 <strong>선사시대 생활상을 생생하게 전하는 타임캡슐</strong> 역할을 합니다.
+        </p>
+        <div class="highlight-box gold-box">
+          태안 지역에는 약 4,500~5,000년 전부터 사람이 거주했습니다. 고남면·남면 일대에서 발견된 10여 개소의 패총군이 이를 증명합니다.
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">패총(貝塚)이란?</div>
+        <p class="s-text">
+          사람들이 오랜 시간 조개를 채취·식용하고 껍데기를 버린 장소에 형성되는 퇴적층. 조개껍데기의 알칼리성이 뼈·유기물의 분해를 막아, 도자기나 금속유물이 남기 어려운 환경에서도 <strong>음식쓰레기와 생활 흔적이 층위별로 보존</strong>됩니다.
+        </p>
+        <div class="fact-grid">
+          <div class="fact-item">
+            <div class="fact-label">시대 범위</div>
+            <div class="fact-value">신석기 → 청동기</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">발굴 시작</div>
+            <div class="fact-value">1980년대 이후</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">주요 유물</div>
+            <div class="fact-value">빗살무늬토기·석기·어패류</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">체험 프로그램</div>
+            <div class="fact-value">고기잡이·토기 퍼즐·움집</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-section">
+        <div class="s-section-title">태안과 바다 — 긴 시간의 관계</div>
+        <div class="highlight-box">
+          <strong>신석기 패총</strong>(바다에서 생존) → <strong>삼한시대 해상 교역</strong>(마한 신소도국) → <strong>삼국·통일신라 불교 교류</strong>(태안 마애삼존불, 북위·북제 양식) → <strong>고려 조운선 항로</strong>(마도 난파선) → 오늘의 수중고고학까지, 태안 바다는 수천 년의 인류 활동을 품고 있습니다.
+        </div>
+        <div class="keyword-row">
+          <span class="keyword">패총 貝塚</span>
+          <span class="keyword green">신석기 생활</span>
+          <span class="keyword">서해 갯벌 문화</span>
+          <span class="keyword gold-bg" style="background:var(--gold);">선사고고학</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="region-header" style="padding-top:28px;">
+    <div class="region-line"></div>
+    <div class="region-name" style="color:var(--text-muted); white-space:nowrap; flex-shrink:0;">답사를 마치며</div>
+    <div class="region-line"></div>
+  </div>
+  <div style="background:var(--ink); margin:0 14px 14px; border-radius:16px; padding:22px 20px; color:rgba(255,255,255,0.85);">
+    <p style="font-family:'Noto Serif KR',serif; font-size:14px; line-height:2; letter-spacing:0.02em;">
+      예산의 김정희와 이응노는 문화 간의 <em style='color:var(--celadon-light);'>경계</em>를 넘나들며 새로운 표현을 만들었고, 수덕사 대웅전은 외래 신앙이 고려의 건축 언어로 완전히 번역된 공간입니다. 홍주읍성에는 그 경계를 지키고자 했던 역사가 새겨져 있으며, 수중에서 건져 올린 난파선들은 교류를 가능케 했던 물리적 증거, 패총은 그보다 훨씬 오래전부터 이 바닷가에 사람이 살았음을 전해줍니다.
+    </p>
+    <p style="font-size:11.5px; color:rgba(255,255,255,0.4); margin-top:12px; text-align:right;">— 답사준비위원장 기경민</p>
+  </div>
+
+</div><!-- /day2 -->
+
+<div class="bottom-note">
+  고려대학교 문화유산융합학부<br>
+  2026년 춘계 문화유적 답사<br>
+  <span style="opacity:0.5;">5월 14–15일 · 충청남도 예산·홍성·태안</span>
+</div>
+
+</div><!-- /content -->
+
+<script>
+  function switchDay(n) {
+    document.querySelectorAll('.day-tab').forEach((t, i) => {
+      t.classList.toggle('active', i === n - 1);
+    });
+    document.querySelectorAll('.day-panel').forEach((p, i) => {
+      p.classList.toggle('active', i === n - 1);
+    });
+    // Scroll to top of content
+    document.getElementById('dayTabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function toggleCard(id) {
+    const card = document.getElementById(id);
+    const wasOpen = card.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.site-card').forEach(c => c.classList.remove('open'));
+    // Open if wasn't open
+    if (!wasOpen) {
+      card.classList.add('open');
+      setTimeout(() => {
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 80);
+    }
+  }
+
+  // Entrance animation
+  document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.site-card');
+    cards.forEach((card, i) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(16px)';
+      card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+      setTimeout(() => {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, 100 + i * 80);
+    });
+  });
+</script>
+
+</body>
+</html>
